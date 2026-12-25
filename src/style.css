@@ -458,8 +458,7 @@ input::placeholder {
   padding: 7px 14px;
   min-height: 39px;
 }
-.chip[aria-pressed="true"],
-.hit {
+.chip[aria-pressed="true"] {
   background: var(--pale);
   color: var(--accent);
 }
@@ -485,6 +484,27 @@ details[open] summary:after {
 .danger {
   color: var(--danger);
 }
+.monthTotals {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 6px;
+  text-align: center;
+  margin: 16px 0;
+}
+.monthTotals strong {
+  display: block;
+  font-size: 22px;
+  line-height: 1.25;
+}
+.monthTotals div:first-child strong {
+  color: var(--accent);
+}
+.monthTotals small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  margin-top: 3px;
+}
 .calendar {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -494,17 +514,24 @@ details[open] summary:after {
 }
 .calendar button {
   min-width: 0;
+  min-height: 48px;
+  border-radius: 10px;
   flex-direction: column;
   gap: 0;
 }
 .calendar button small {
-  font-size: 10px;
+  font-size: 11px;
   color: inherit;
 }
-.calendar [aria-pressed="true"],
+.calendar .hit,
 .filled {
   background: var(--accent) !important;
   color: var(--surface);
+}
+.calendar [aria-pressed="true"] {
+  box-shadow:
+    inset 0 0 0 2px var(--accent),
+    inset 0 0 0 4px var(--surface);
 }
 table {
   font-size: 14px;
@@ -615,7 +642,8 @@ th {
     color: var(--accent);
   }
   .primary:enabled:hover,
-  .fab:enabled:hover {
+  .fab:enabled:hover,
+  .calendar .hit:enabled:hover {
     background: var(--accent);
     color: var(--surface);
     opacity: 0.88;

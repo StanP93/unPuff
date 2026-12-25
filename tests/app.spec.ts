@@ -140,6 +140,14 @@ test("узкий экран, ошибки ввода, неизвестный ч�
   await sum.fill("1 200,50");
   await save.click();
   await expect(p.locator("#limits")).toContainText("По чекам · 1 из 2");
+  await click("История");
+  await expect(p.locator(".monthTotals strong")).toHaveText(["1", "2", "2"]);
+  const marked = p.locator(".calendar .hit");
+  await expect(marked).toHaveCount(1);
+  await expect(marked).toContainText("2 шт.");
+  await marked.click();
+  await expect(marked).toHaveAttribute("aria-pressed", "true");
+  await expect(p.locator(".item")).toHaveCount(2);
   await click("Аналитика");
   await expect(p.locator(".compareSummary")).toBeInViewport({ ratio: 1 });
   await expect(p.locator(".compareSummary")).toContainText(

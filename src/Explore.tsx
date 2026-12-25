@@ -171,6 +171,7 @@ export function Explore({ history }: { history: boolean }) {
   );
   if (history) {
     const a = between(filtered, [first(m), last(m)]),
+      totals = stats(a),
       days = eachDayOfInterval({
         start: parseISO(first(m)),
         end: parseISO(last(m)),
@@ -217,6 +218,20 @@ export function Explore({ history }: { history: boolean }) {
               {tr("Список")}
             </button>
           </div>
+          <div className="monthTotals">
+            <div>
+              <strong>{number(totals.days)}</strong>
+              <small>{tr("Дней с кальяном")}</small>
+            </div>
+            <div>
+              <strong>{number(totals.visits)}</strong>
+              <small>{tr("Посещений")}</small>
+            </div>
+            <div>
+              <strong>{number(totals.count)}</strong>
+              <small>{tr("Кальянов")}</small>
+            </div>
+          </div>
           {cal && (
             <div className="calendar">
               {week.map((w) => (
@@ -234,6 +249,9 @@ export function Explore({ history }: { history: boolean }) {
                         : ((v.getDay() + 6) % 7) + 1,
                     }}
                     className={n ? "hit" : ""}
+                    aria-label={
+                      label(k, true) + " · " + tr("Кальянов") + " " + n
+                    }
                     aria-pressed={day === k}
                     disabled={k > today}
                     onClick={() => D(day === k ? "" : k)}
